@@ -26,7 +26,7 @@ public class ClientHandler extends Thread{
 
             String message;
             while ((message = input.readLine()) != null) {
-                String[] parts = message.split(" ");
+                String[] parts = message.split(" ", 3);
                 String type = parts[0].toUpperCase();
                 String command = parts[1].toUpperCase();
                 String theValue = (parts.length > 2) ? parts[2] : "";
