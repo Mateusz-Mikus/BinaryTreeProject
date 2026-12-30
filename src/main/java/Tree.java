@@ -92,7 +92,7 @@ public class Tree<T extends Comparable<T>> {
      * Dokonuje usunięcie zadanego elementu.
      * @param value Element przeznaczony do usunięcia.
      */
-    public synchronized void deleteNode(T value) {
+    public synchronized boolean deleteNode(T value) {
         Node parent = null;
         Node current = root;
 
@@ -106,7 +106,7 @@ public class Tree<T extends Comparable<T>> {
         }
 
         if (current == null) {
-            return;
+            return false;
         }
 
         if (current.left != null && current.right != null) {
@@ -118,8 +118,8 @@ public class Tree<T extends Comparable<T>> {
                 successor = successor.left;
             }
 
-
             current.value = successor.value;
+
             current = successor;
             parent = successorParent;
         }
@@ -138,7 +138,7 @@ public class Tree<T extends Comparable<T>> {
         } else {
             parent.right = child;
         }
-
+    return true;
     }
 
 

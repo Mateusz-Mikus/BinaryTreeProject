@@ -68,9 +68,13 @@ public class ClientHandler extends Thread{
         try {
             int value = Integer.parseInt(theValue);
             if (command.equals("INSERT")) {
+                boolean added = integerTree.insert(value);
+                if (added) {
+                    output.println("Dodano do drzewa binarnego wartość: " + value);
+                } else {
+                    output.println("Taka wartość już istnieje w drzewie");
+                }
 
-                integerTree.insert(value);
-                output.println("Dodano do drzewa binarnego wartość: " + value);
             } else if (command.equals("SEARCH")) {
 
                 boolean result;
@@ -82,8 +86,12 @@ public class ClientHandler extends Thread{
                 }
             } else if (command.equals("DELETE")){
 
-                integerTree.deleteNode(value);
-                output.println("Usunięto wartość: " + value);
+                boolean deleted = integerTree.deleteNode(value);
+                if (deleted) {
+                    output.println("Usunięto wartość: " + value);
+                } else {
+                    output.println("Nie znaleziono wartości: " + value);
+                }
             }
         } catch(NumberFormatException e) {
             output.println("Musisz wpisać typ integer");
@@ -93,8 +101,13 @@ public class ClientHandler extends Thread{
     public void commandForString(String command, PrintWriter output, String theValue, Tree<String> stringTree){
         if (command.equals("INSERT")) {
 
-            stringTree.insert(theValue);
-            output.println("Dodano do drzewa binarnego wartość: " + theValue);
+            boolean added = stringTree.insert(theValue);
+
+            if (added) {
+                output.println("Dodano do drzewa binarnego wartość: " + theValue);
+            } else {
+                output.println("Taka wartość już istnieje: " + theValue);
+            }
         } else if (command.equals("SEARCH")) {
 
             boolean result;
@@ -104,10 +117,15 @@ public class ClientHandler extends Thread{
             } else {
                 output.println("Nie znaleziono wartości: " + theValue);
             }
-        } else if (command.equals("DELETE")){
 
-            stringTree.deleteNode(theValue);
-            output.println("Usunięto wartość: " + theValue);
+        } else if (command.equals("DELETE")){
+            boolean deleted = stringTree.deleteNode(theValue);
+            if (deleted) {
+                output.println("Usunięto wartość: " + theValue);
+            } else {
+                output.println("Nie znaleziono wartości: " + theValue);
+            }
+
         } else if (command.equals("DRAW")) {
             String drawnTree = stringTree.draw();
             String[] lines = drawnTree.split("\n");
@@ -135,9 +153,12 @@ public class ClientHandler extends Thread{
             double value = Double.parseDouble(theValue);
 
             if (command.equals("INSERT")) {
-
-                doubleTree.insert(value);
-                output.println("Dodano do drzewa binarnego wartość: " + value);
+                boolean added = doubleTree.insert(value);
+                if (added) {
+                    output.println("Dodano do drzewa binarnego wartość: " + value);
+                } else {
+                    output.println("Wartość już istnieje: " + value);
+                }
             } else if (command.equals("SEARCH")) {
 
                 boolean result;
@@ -149,8 +170,12 @@ public class ClientHandler extends Thread{
                 }
             } else if (command.equals("DELETE")){
 
-                doubleTree.deleteNode(value);
-                output.println("Usunięto wartość: " + value);
+                boolean deleted = doubleTree.deleteNode(value);
+                if (deleted) {
+                    output.println("Usunięto wartość: " + value);
+                } else {
+                    output.println("Nie znaleziono wartości: " + value);
+                }
             }
         } catch(NumberFormatException e) {
             output.println("Musisz wpisać typ double");
@@ -178,8 +203,12 @@ public class ClientHandler extends Thread{
             Person p = new Person(age, name);
             if (command.equals("INSERT")) {
 
-                personTree.insert(p);
-                output.println("Dodano do drzewa binarnego wartość: " + p.toString());
+                boolean added = personTree.insert(p);
+                if (added) {
+                    output.println("Dodano do drzewa binarnego wartość: " + p.toString());
+                } else {
+                    output.println("Taka wartość już istnieje: " + p.toString());
+                }
             } else if (command.equals("SEARCH")) {
 
                 boolean result;
@@ -191,8 +220,12 @@ public class ClientHandler extends Thread{
                 }
             } else if (command.equals("DELETE")) {
 
-                personTree.deleteNode(p);
-                output.println("Usunięto wartość: " + p);
+                boolean deleted = personTree.deleteNode(p);
+                if (deleted) {
+                    output.println("Usunięto wartość: " + p);
+                } else {
+                    output.println("Nie ma takiej wartości: " + p);
+                }
             }
         } catch(Exception e) {
             output.println("Musisz wpisać typ Person. Przykładowo: Marek_25");
