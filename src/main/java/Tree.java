@@ -12,13 +12,11 @@ public class Tree<T extends Comparable<T>> {
         T value;
         Node left;
         Node right;
-        int height;
 
         Node(T val) {
             this.value = val;
             this.left = null;
             this.right = null;
-            this.height = 1;
         }
     }
 
@@ -32,96 +30,40 @@ public class Tree<T extends Comparable<T>> {
         this.root = null;
     }
 
-
-
-    private int getHeight(Node N) {
-        if (N == null) {
-            return 0;
-        }
-        return N.height;
-    }
-
-    private int getBalance (Node N) {
-        if (N == null) {
-            return 0;
-        }
-        return getHeight(N.left) - getHeight(N.right);
-    }
-
-    private Node rotateRight(Node y) {
-        Node x = y.left;
-        Node T2 = x.right;
-
-        x.right = y;
-        y.left = T2;
-
-        y.height = Math.max(getHeight(y.left), getHeight(y.right)) + 1;
-        x.height = Math.max(getHeight(x.left), getHeight(x.right)) + 1;
-
-        return x;
-    }
-
-    private Node rotateLeft(Node x) {
-        Node y = x.right;
-        Node T2 = y.left;
-
-        y.left = x;
-        x.right = T2;
-
-        x.height = Math.max(getHeight(x.left), getHeight(x.right)) + 1;
-        y.height = Math.max(getHeight(y.left), getHeight(y.right)) + 1;
-
-
-        return y;
-    }
-
-    private Node insertAVL(Node node, T value) {
-        if (node == null) {
-            return new Node(value);
-        }
-
-        if (value.compareTo(node.value) < 0) {
-            node.left = insertAVL(node.left, value);
-        } else if (value.compareTo(node.value) > 0) {
-            node.right = insertAVL(node.right, value);
-        } else {
-            return node;
-        }
-
-        node.height = 1 + Math.max(getHeight(node.left), getHeight(node.right));
-
-        int balance = getBalance(node);
-
-        if (balance > 1 && value.compareTo(node.left.value) < 0) {
-            return rotateRight(node);
-        }
-
-        if (balance < -1 && value.compareTo(node.right.value) > 0) {
-            return rotateLeft(node);
-        }
-
-        if (balance > 1 && value.compareTo(node.left.value) > 0) {
-            node.left = rotateLeft(node.left);
-            return rotateRight(node);
-        }
-
-        if (balance < -1 && value.compareTo(node.right.value) < 0) {
-            node.right = rotateRight(node.right);
-            return rotateLeft(node);
-        }
-
-        return node;
-
-    }
-
-
-
+    /**
+     * Wstawia nowy element do drzewa.
+     * @param value Wartość do wstawienia.
+     * @return true, jeśli dodano element, false, jeśli już istnieje.
+     */
     public synchronized boolean insert(T value) {
-        if (search(value)) {
-            return false;
-        } else {
-            root = insertAVL(root, value);
+        Node newNode = new Node(value);
+
+        if (root == null) {
+            root = newNode;
             return true;
+        }
+
+        Node current = root;
+        Node parent;
+
+        while (true) {
+            parent = current;
+
+            if (value.compareTo(current.value) < 0) {
+                current = current.left;
+                if (current == null) {
+                    parent.left = newNode;
+                    return true;
+                }
+            } else if (value.compareTo(current.value) > 0) {
+                current = current.right;
+                if (current == null) {
+                    parent.right = newNode;
+                    return true;
+                }
+            } else {
+                return false;
+            }
         }
     }
 
